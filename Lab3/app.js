@@ -1,6 +1,6 @@
 import http from "http"
 import {getAllTeams} from "./teams.js"
-
+import {parse as parseUrl} from "url"
 
 const parseJsonBody = (req) => {
     return new Promise((resolve, reject) => {
@@ -23,14 +23,24 @@ const server = http.createServer((req, res) => {
 
     res.setHeader("Content-Type", "text/html")
 
-    if(req.url === "/" && req.method === "GET") {
-        const teams = getAllTeams();
-        res.write("<h1>Teams List</h1>");
-        res.write(JSON.stringify(teams));
+    const {pathname, query} = parseUrl(req.url, true);
+    const {method} = req;
 
-    } else {
+    
+
+    if(pathname === "/api/v1/teams" && req.method === "GET") {
+        const teams = getAllTeams();
+        res.sendJson(res, 200, teams);
+
+    } if(pathname === "/api/v1/teams" && req.method === "POST") {
+        parseJsonBody(req).then((body) => {
+        }).catch((error) => {
+            res.statusCode = 400;
+            res.end();
+        });
+    } 
+    else {
         res.statusCode = 404;
-        res.write("<h1>404 Not Found</h1>");
     }
 
     res.end();
