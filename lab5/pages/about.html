@@ -1,0 +1,388 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About Narendra Modi</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #fafafa;
+      color: #222;
+      line-height: 1.7;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #eee;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg,#ff9933,#138808);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    nav a {
+      color: #444;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #e87500;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+
+      background:
+        linear-gradient(
+          rgba(255,255,255,.86),
+          rgba(255,255,255,.94)
+        ),
+        url("https://upload.wikimedia.org/wikipedia/commons/1/1f/Prime_Minister_Narendra_Modi.jpg");
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+      margin-bottom: 20px;
+
+      background: linear-gradient(
+        90deg,
+        #ff9933,
+        #e87500,
+        #138808
+      );
+
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #777;
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.08rem;
+      color: #555;
+    }
+
+    .about p {
+      margin-bottom: 20px;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+
+      box-shadow:
+        0 10px 35px rgba(0,0,0,.07);
+
+      border-top: 4px solid #ff9933;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      color: #666;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      max-width: 850px;
+      margin: auto;
+      border-left: 3px solid #ff9933;
+      padding-left: 30px;
+    }
+
+    .timeline-item {
+      margin-bottom: 35px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -40px;
+      top: 5px;
+
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+
+      background: #138808;
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px #138808;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 5px;
+    }
+
+    .timeline-item span {
+      font-size: .9rem;
+      color: #e87500;
+      font-weight: 700;
+    }
+
+    /* CRITICISM */
+    .criticism {
+      background: #fff7f3;
+    }
+
+    .criticism .card {
+      border-top-color: #d35400;
+    }
+
+    /* FUN SECTION */
+    .fun {
+      background: #f4f8f3;
+    }
+
+    .quote {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 30px;
+
+      background: white;
+      border-radius: 18px;
+
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #111;
+      color: #aaa;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media(max-width:600px) {
+
+      nav {
+        padding: 15px 5%;
+      }
+
+      nav div:last-child {
+        display: none;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+
+      .timeline {
+        padding-left: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+   <nav>
+    <div class="logo">India • Leadership</div>
+
+    <div>
+      <a href="/">Modu Ji</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <h1>Narendra Modi</h1>
+
+      <p>
+        A profile of India's Prime Minister, his political journey,
+        major initiatives, public image, and some of the criticisms
+        surrounding his tenure.
+      </p>
+
+    </div>
+  </header>
+
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Narendra Modi</h2>
+      <p>A brief overview</p>
+    </div>
+
+    <div class="about">
+
+      <p>
+        Narendra Damodardas Modi was born on 17 September 1950 in
+        Vadnagar, Gujarat. He became involved in public life through
+        the Rashtriya Swayamsevak Sangh (RSS) and later joined the
+        Bharatiya Janata Party (BJP).
+      </p>
+
+      <p>
+        Modi served as Chief Minister of Gujarat from 2001 until 2014.
+        In 2014, he became Prime Minister of India after the BJP won
+        a majority in the Lok Sabha. He subsequently began his second
+        term in 2019 and third term in 2024.
+      </p>
+
+      <p>
+        His political career has been associated with initiatives
+        involving infrastructure, digital payments, taxation,
+        manufacturing, welfare delivery and India's international
+        diplomacy.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- JOURNEY -->
+  <section id="journey">
+
+    <div class="section-title">
+      <h2>Political Journey</h2>
+      <p>Some important milestones</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <span>1950</span>
+        <h3>Born in Vadnagar</h3>
+        <p>
+          Narendra Modi was born in Vadnagar, Gujarat.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span>2001</span>
+        <h3>Chief Minister of Gujarat</h3>
+        <p>
+          Modi became Chief Minister of Gujarat.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span>2014</span>
+        <h3>Became Prime Minister</h3>
+        <p>
+          The BJP won a majority in the Lok Sabha and Modi became
+          India's Prime Minister.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span>2019</span>
+        <h3>Second Term</h3>
+        <p>
+          The BJP won another parliamentary majority and Modi began
+          his second term as Prime Minister.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span>2024</span>
+        <h3>Third Term</h3>
+        <p>
+          Modi began a third term as Prime Minister following the
+          2024 Lok Sabha election.
+        </p>
+      </div>
+
+    </div>
+```

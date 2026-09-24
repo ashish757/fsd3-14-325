@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>404 | Page Not Found</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #fff;
+      color: #222;
+    }
+
+    /* Indian flag background */
+    .background {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(
+          to bottom,
+          #ff9933 0%,
+          #ff9933 33.33%,
+          #fff 33.33%,
+          #fff 66.66%,
+          #138808 66.66%,
+          #138808 100%
+        );
+      opacity: 0.12;
+    }
+
+    /* Soft overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(
+        circle at center,
+        rgba(255,255,255,0.95),
+        rgba(255,255,255,0.65)
+      );
+    }
+
+    .container {
+      width: min(900px, 92%);
+      text-align: center;
+      padding: 50px 30px;
+    }
+
+    .ashoka {
+      font-size: 75px;
+      color: #1d4f91;
+      animation: spin 12s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    .error {
+      font-size: clamp(7rem, 20vw, 13rem);
+      font-weight: 900;
+      line-height: 0.85;
+
+      background: linear-gradient(
+        180deg,
+        #ff9933 0%,
+        #ff9933 33%,
+        #222 33%,
+        #222 66%,
+        #138808 66%
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      letter-spacing: -10px;
+    }
+
+    h1 {
+      margin-top: 25px;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 15px auto;
+      max-width: 600px;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    .quote {
+      margin: 30px auto;
+      padding: 20px 25px;
+      max-width: 650px;
+
+      background: rgba(255,255,255,0.8);
+      border-left: 5px solid #ff9933;
+      border-right: 5px solid #138808;
+
+      border-radius: 12px;
+
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .quote span {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #999;
+      font-style: normal;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .home {
+      background: #ff9933;
+      color: white;
+    }
+
+    .home:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,153,51,0.3);
+    }
+
+    .back {
+      background: #138808;
+      color: white;
+    }
+
+    .back:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(19,136,8,0.3);
+    }
+
+    .flag-line {
+      width: 180px;
+      height: 5px;
+      margin: 40px auto 0;
+      border-radius: 10px;
+
+      background: linear-gradient(
+        90deg,
+        #ff9933 33.33%,
+        #fff 33.33% 66.66%,
+        #138808 66.66%
+      );
+
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media(max-width:600px) {
+      .container {
+        padding: 30px 15px;
+      }
+
+      .error {
+        letter-spacing: -5px;
+      }
+
+      .quote {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <main class="container">
+
+    <div class="ashoka">☸</div>
+
+    <div class="error">404</div>
+
+    <h1>Acche Din Not Found</h1>
+
+    <p class="subtitle">
+      This page appears to have gone missing.
+      Don't worry — we're working on bringing it back.
+    </p>
+
+    <div class="quote">
+      "The page you are looking for has not been found."
+      <span>— A completely fictional 404 message 😄</span>
+    </div>
+
+    <div class="buttons">
+      <button class="home" onclick="location.href='/'">
+        🏠 Go Home
+      </button>
+
+      <button class="back" onclick="history.back()">
+        ← Go Back
+      </button>
+    </div>
+
+    <div class="flag-line"></div>
+
+  </main>
+
+</body>
+</html>
