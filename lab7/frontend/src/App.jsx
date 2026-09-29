@@ -1,22 +1,22 @@
 const b1 = {
   picUrl: "https://images-eu.ssl-images-amazon.com/images/I/41jEbK-jG+L._SY264_BO1,204,203,200_QL40_FMwebp_.jpg",
   bname: "Let us REact",
-  price: 8219,
+  price: 799,
   rating: 4.5,
-  quantity: 10
+  quantity: 5
 }
 
 function Book () {
   return (
     <div>
       <img
-        src="https://images-eu.ssl-images-amazon.com/images/I/41jEbK-jG+L._SY264_BO1,204,203,200_QL40_FMwebp_.jpg"
-        alt="Book Cover"
+        src={b1.picUrl}
+        alt={b1.bname}
       />
-      <h1>Let us REact</h1>
-      <h2>Price: 8219</h2>
-      <h2>Rating: 4.5</h2>
-      <h2>Quantity: 10</h2>
+      <h1>{b1.bname}</h1>
+      <h2>Price: {b1.price}</h2>
+      <h2>Rating: {b1.rating}</h2>
+      <h2>Quantity: {b1.quantity}</h2>
     </div>
   )
 }
